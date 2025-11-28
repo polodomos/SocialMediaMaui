@@ -1,0 +1,44 @@
+Hey, 
+Thank you for showing interest in this code and supporting me. 
+Please extract the code and run it, if something does not work, you can email me on abhayprince@outlook.com I will revert you as soon as possible.
+
+Here are the instructions to setup and run the project.
+--------------------------------------------------------
+
+1. Extract the code
+2. Modify the Connection String as per your SQL Server Configuration in appsettings.Development.json in SocialMediaMaui.Api Project
+3. Setup the DevTunnel for Api Project - You can follow this documentation https://learn.microsoft.com/en-us/aspnet/core/test/dev-tunnels?view=aspnetcore-9.0 
+4. Change the Domain in the appsettings.Development.json in SocialMediaMaui.Api Project with the newly created DevTunnel Url
+5. Change the ApiBaseUrl in AppConstants.cs in SocialMediaMaui.Shared project
+6. Build the Api Project 
+7. Run the Api Project - It will autoamtically create the database for you
+
+Running the Andoid/iOS Mobile App
+1. Set the SocialMediaMaui project as startup project
+2. Build the project
+3. Select the Device/Emulator to run the project
+4. Run the Api project as Start without Debugging (DevTunnel must be setup and selected while running the APi project)
+5. Run the Maui App
+
+Thats all, you are good to go
+
+----------------------------------------------------------
+
+Please checkout my youtube channel https://www.youtube.com/@abhayprince for other awesome videos on vast topics related to .NET MAUI, Blazor, Asp.Net Core, and EF Core and complete full-stack projects.
+
+Please do not forget to subscribe to the channel and press the bell icon so that you get notified whenever I upload new videos (which I do very often)
+
+You might checkout my membership options on BuyMeACoffee 
+https://www.buymeacoffee.com/abhayprince/membership
+This is totally optional.
+
+Your contribution will help me to make more awesome content.
+Thank you once again
+
+All the best
+
+Happy Coding
+
+Regards
+Abhay Prince
+https://www.youtube.com/@abhayprince

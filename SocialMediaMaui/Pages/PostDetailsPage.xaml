@@ -1,0 +1,571 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="SocialMediaMaui.Pages.PostDetailsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:SocialMediaMaui.Controls"
+    xmlns:dto="clr-namespace:SocialMediaMaui.Shared.Dtos;assembly=SocialMediaMaui.Shared"
+    xmlns:templates="clr-namespace:SocialMediaMaui.Templates"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    xmlns:vm="clr-namespace:SocialMediaMaui.ViewModels"
+    x:DataType="vm:DetailsViewModel"
+    BackgroundColor="{StaticResource Gray100}"
+    Shell.PresentationMode="ModalAnimated">
+
+    <ContentPage.Behaviors>
+        <toolkit:StatusBarBehavior StatusBarColor="{StaticResource Primary}" StatusBarStyle="LightContent" />
+    </ContentPage.Behaviors>
+
+    <Grid
+        x:Name="topGrid"
+        RowDefinitions="Auto, *, Auto">
+        <Grid
+            Grid.Row="0"
+            Padding="15"
+            BackgroundColor="{StaticResource Primary}"
+            ColumnDefinitions="Auto, *, Auto, Auto"
+            ColumnSpacing="10">
+            <Border
+                Grid.Column="0"
+                BackgroundColor="White"
+                HeightRequest="30"
+                StrokeShape="RoundRectangle 8"
+                StrokeThickness="0"
+                WidthRequest="30">
+                <Image
+                    HeightRequest="24"
+                    HorizontalOptions="Center"
+                    Source="x.png"
+                    VerticalOptions="Center"
+                    WidthRequest="24" />
+                <Border.Shadow>
+                    <Shadow Brush="Gray" Radius="10" />
+                </Border.Shadow>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="TapGestureRecognizer_Tapped" />
+                </Border.GestureRecognizers>
+            </Border>
+
+            <Border
+                Grid.Column="2"
+                BackgroundColor="White"
+                HeightRequest="30"
+                IsVisible="{Binding IsOwnPost}"
+                StrokeShape="RoundRectangle 8"
+                StrokeThickness="0"
+                WidthRequest="30">
+                <Image
+                    HeightRequest="18"
+                    HorizontalOptions="Center"
+                    Source="pencil.png"
+                    VerticalOptions="Center"
+                    WidthRequest="18" />
+                <Border.Shadow>
+                    <Shadow Brush="Gray" Radius="10" />
+                </Border.Shadow>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding EditPostCommand}" CommandParameter="{Binding Post}" />
+                </Border.GestureRecognizers>
+            </Border>
+            <Border
+                Grid.Column="3"
+                BackgroundColor="White"
+                HeightRequest="30"
+                IsVisible="{Binding IsOwnPost}"
+                StrokeShape="RoundRectangle 8"
+                StrokeThickness="0"
+                WidthRequest="30">
+                <Image
+                    HeightRequest="18"
+                    HorizontalOptions="Center"
+                    Source="trash.png"
+                    VerticalOptions="Center"
+                    WidthRequest="18" />
+                <Border.Shadow>
+                    <Shadow Brush="Gray" Radius="10" />
+                </Border.Shadow>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding DeletePostCommand}" />
+                </Border.GestureRecognizers>
+            </Border>
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+            <Grid RowDefinitions="Auto, *" RowSpacing="10">
+
+                <ContentView Grid.Row="0" BindingContext="{Binding Post}">
+                    <ContentView.Resources>
+                        <ControlTemplate x:Key="withImage">
+                            <templates:PostWithImage />
+                        </ControlTemplate>
+                        <ControlTemplate x:Key="withOnlyImage">
+                            <templates:PostWithOnlyImage />
+                        </ControlTemplate>
+                        <ControlTemplate x:Key="noImage">
+                            <templates:PostWithNoImage />
+                        </ControlTemplate>
+                    </ContentView.Resources>
+                    <ContentView ControlTemplate="{StaticResource withImage}">
+                        <ContentView.Triggers>
+                            <DataTrigger
+                                Binding="{Binding PostTemplateContentViewName}"
+                                TargetType="ContentView"
+                                Value="WithNoImage">
+                                <Setter Property="ControlTemplate" Value="{StaticResource noImage}" />
+                            </DataTrigger>
+                            <DataTrigger
+                                Binding="{Binding PostTemplateContentViewName}"
+                                TargetType="ContentView"
+                                Value="ImageOnly">
+                                <Setter Property="ControlTemplate" Value="{StaticResource withOnlyImage}" />
+                            </DataTrigger>
+                            <DataTrigger
+                                Binding="{Binding PostTemplateContentViewName}"
+                                TargetType="ContentView"
+                                Value="WithImage">
+                                <Setter Property="ControlTemplate" Value="{StaticResource withImage}" />
+                            </DataTrigger>
+                        </ContentView.Triggers>
+                    </ContentView>
+                </ContentView>
+
+                <!--<Border
+                    Grid.Row="0"
+                    Padding="0,8"
+                    BackgroundColor="White"
+                    StrokeThickness="0">
+                    <Grid RowDefinitions="Auto, 250, Auto, Auto" RowSpacing="8">
+                        <Grid
+                            Padding="8,0"
+                            ColumnDefinitions="40, Auto, *"
+                            ColumnSpacing="5">
+                            <Border
+                                Grid.Column="0"
+                                BackgroundColor="LightGoldenrodYellow"
+                                HeightRequest="40"
+                                StrokeShape="RoundRectangle 20"
+                                WidthRequest="40">
+                                <Image
+                                    Aspect="AspectFit"
+                                    HeightRequest="30"
+                                    HorizontalOptions="Center"
+                                    Source="{Binding Post.UserPhotoUrl}"
+                                    VerticalOptions="Center"
+                                    WidthRequest="30" />
+                            </Border>
+                            <Grid
+                                Grid.Column="1"
+                                ColumnDefinitions="Auto, Auto,Auto"
+                                ColumnSpacing="5"
+                                VerticalOptions="Center">
+                                <Label
+                                    Grid.Column="0"
+                                    FontAttributes="Bold"
+                                    Text="{Binding Post.UserName}" />
+                                <Label
+                                    Grid.Column="1"
+                                    Margin="0,-7,0,0"
+                                    FontAttributes="Bold"
+                                    FontSize="14"
+                                    Text="."
+                                    VerticalOptions="Center" />
+                                <Label
+                                    Grid.Column="2"
+                                    FontSize="12"
+                                    Text="{Binding Post.PostedOnDisplay}"
+                                    VerticalOptions="Center" />
+                            </Grid>
+                        </Grid>
+
+                        <Border
+                            Grid.Row="1"
+                            BackgroundColor="LightSalmon"
+                            HeightRequest="250"
+                            StrokeThickness="0">
+                            <Image
+                                Aspect="Center"
+                                HeightRequest="250"
+                                Source="{Binding Post.PhotoUrl}" />
+                        </Border>
+
+                        <Label
+                            Grid.Row="2"
+                            Padding="8,0"
+                            FontSize="15"
+                            Text="{Binding Post.Content}"
+                            TextColor="{StaticResource Gray900}" />
+
+                        <VerticalStackLayout Grid.Row="3" Spacing="10">
+
+                            <BoxView Style="{StaticResource fadedLine}" />
+
+                            <FlexLayout JustifyContent="SpaceAround">
+                                <HorizontalStackLayout Spacing="2">
+                                    <controls:PrimaryColorImage
+                                        HeightRequest="20"
+                                        Source="heart.png"
+                                        VerticalOptions="Center"
+                                        WidthRequest="20" />
+                                    <Label
+                                        FontSize="12"
+                                        Text="Like"
+                                        VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                                <HorizontalStackLayout Spacing="2">
+                                    <controls:PrimaryColorImage
+                                        HeightRequest="20"
+                                        Source="comment.png"
+                                        VerticalOptions="Center"
+                                        WidthRequest="20" />
+                                    <Label
+                                        FontSize="12"
+                                        Text="Comment"
+                                        VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                                <HorizontalStackLayout Spacing="2">
+                                    <controls:PrimaryColorImage
+                                        HeightRequest="20"
+                                        Source="bookmark.png"
+                                        VerticalOptions="Center"
+                                        WidthRequest="20" />
+                                    <Label
+                                        FontSize="12"
+                                        Text="Save"
+                                        VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                                <HorizontalStackLayout Spacing="2">
+                                    <controls:PrimaryColorImage
+                                        HeightRequest="20"
+                                        Source="share.png"
+                                        VerticalOptions="Center"
+                                        WidthRequest="20" />
+                                    <Label
+                                        FontSize="12"
+                                        Text="Share"
+                                        VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                            </FlexLayout>
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>-->
+
+                <VerticalStackLayout
+                    x:Name="comments"
+                    Grid.Row="1"
+                    Padding="15,0,15,15"
+                    Spacing="10">
+
+                    <CollectionView ItemsSource="{Binding Comments}">
+                        <CollectionView.ItemsLayout>
+                            <LinearItemsLayout ItemSpacing="10" Orientation="Vertical" />
+                        </CollectionView.ItemsLayout>
+                        <CollectionView.EmptyView>
+                            <VerticalStackLayout>
+                                <Label Text="No comments yet" />
+                                <Label Text="Be the first to comment" />
+                            </VerticalStackLayout>
+                        </CollectionView.EmptyView>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="dto:CommentDto">
+                                <Grid ColumnDefinitions="40, *" ColumnSpacing="5">
+                                    <Border
+                                        Grid.Column="0"
+                                        BackgroundColor="LightGoldenrodYellow"
+                                        HeightRequest="40"
+                                        StrokeShape="RoundRectangle 20"
+                                        VerticalOptions="Start"
+                                        WidthRequest="40">
+                                        <Image
+                                            Aspect="AspectFit"
+                                            HeightRequest="30"
+                                            HorizontalOptions="Center"
+                                            Source="{Binding UserPhoto}"
+                                            VerticalOptions="Center"
+                                            WidthRequest="30">
+                                            <Image.Clip>
+                                                <EllipseGeometry
+                                                    Center="15,15"
+                                                    RadiusX="15"
+                                                    RadiusY="15" />
+                                            </Image.Clip>
+                                        </Image>
+                                    </Border>
+                                    <Grid
+                                        Grid.Column="1"
+                                        Padding="5"
+                                        BackgroundColor="White"
+                                        RowDefinitions="Auto, Auto"
+                                        RowSpacing="5">
+                                        <Grid
+                                            Grid.Row="0"
+                                            ColumnDefinitions="Auto, Auto,Auto"
+                                            ColumnSpacing="5"
+                                            VerticalOptions="Center">
+                                            <Label
+                                                Grid.Column="0"
+                                                FontAttributes="Bold"
+                                                Text="{Binding UserName}" />
+                                            <Label
+                                                Grid.Column="1"
+                                                Margin="0,-7,0,0"
+                                                FontAttributes="Bold"
+                                                FontSize="14"
+                                                Text="."
+                                                VerticalOptions="Center" />
+                                            <Label
+                                                Grid.Column="2"
+                                                FontSize="12"
+                                                Text="{Binding AddedOn, StringFormat='{0: hh:mm tt | dd MMM yyyy}'}"
+                                                VerticalOptions="Center" />
+                                        </Grid>
+                                        <Label
+                                            Grid.Row="1"
+                                            Text="{Binding Content}"
+                                            TextColor="{StaticResource Gray900}" />
+                                    </Grid>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <!--<Grid ColumnDefinitions="40, *" ColumnSpacing="5">
+                        <Border
+                            Grid.Column="0"
+                            BackgroundColor="LightGoldenrodYellow"
+                            HeightRequest="40"
+                            StrokeShape="RoundRectangle 20"
+                            VerticalOptions="Start"
+                            WidthRequest="40">
+                            <Image
+                                Aspect="AspectFit"
+                                HeightRequest="30"
+                                HorizontalOptions="Center"
+                                Source="user.png"
+                                VerticalOptions="Center"
+                                WidthRequest="30" />
+                        </Border>
+                        <Grid
+                            Grid.Column="1"
+                            Padding="5"
+                            BackgroundColor="White"
+                            RowDefinitions="Auto, Auto"
+                            RowSpacing="5">
+                            <Grid
+                                Grid.Row="0"
+                                ColumnDefinitions="Auto, Auto,Auto"
+                                ColumnSpacing="5"
+                                VerticalOptions="Center">
+                                <Label
+                                    Grid.Column="0"
+                                    FontAttributes="Bold"
+                                    Text="Abhay Prince" />
+                                <Label
+                                    Grid.Column="1"
+                                    Margin="0,-7,0,0"
+                                    FontAttributes="Bold"
+                                    FontSize="14"
+                                    Text="."
+                                    VerticalOptions="Center" />
+                                <Label
+                                    Grid.Column="2"
+                                    FontSize="12"
+                                    Text="04 Jan 2025"
+                                    VerticalOptions="Center" />
+                            </Grid>
+                            <Label
+                                Grid.Row="1"
+                                Text="Comment text will go here"
+                                TextColor="{StaticResource Gray900}" />
+                        </Grid>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="40, *" ColumnSpacing="5">
+                        <Border
+                            Grid.Column="0"
+                            BackgroundColor="LightGoldenrodYellow"
+                            HeightRequest="40"
+                            StrokeShape="RoundRectangle 20"
+                            VerticalOptions="Start"
+                            WidthRequest="40">
+                            <Image
+                                Aspect="AspectFit"
+                                HeightRequest="30"
+                                HorizontalOptions="Center"
+                                Source="user.png"
+                                VerticalOptions="Center"
+                                WidthRequest="30" />
+                        </Border>
+                        <Grid
+                            Grid.Column="1"
+                            Padding="5"
+                            BackgroundColor="White"
+                            RowDefinitions="Auto, Auto"
+                            RowSpacing="5">
+                            <Grid
+                                Grid.Row="0"
+                                ColumnDefinitions="Auto, Auto,Auto"
+                                ColumnSpacing="5"
+                                VerticalOptions="Center">
+                                <Label
+                                    Grid.Column="0"
+                                    FontAttributes="Bold"
+                                    Text="Abhay Prince" />
+                                <Label
+                                    Grid.Column="1"
+                                    Margin="0,-7,0,0"
+                                    FontAttributes="Bold"
+                                    FontSize="14"
+                                    Text="."
+                                    VerticalOptions="Center" />
+                                <Label
+                                    Grid.Column="2"
+                                    FontSize="12"
+                                    Text="04 Jan 2025"
+                                    VerticalOptions="Center" />
+                            </Grid>
+                            <Label
+                                Grid.Row="1"
+                                Text="Comment text will go here"
+                                TextColor="{StaticResource Gray900}" />
+                        </Grid>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="40, *" ColumnSpacing="5">
+                        <Border
+                            Grid.Column="0"
+                            BackgroundColor="LightGoldenrodYellow"
+                            HeightRequest="40"
+                            StrokeShape="RoundRectangle 20"
+                            VerticalOptions="Start"
+                            WidthRequest="40">
+                            <Image
+                                Aspect="AspectFit"
+                                HeightRequest="30"
+                                HorizontalOptions="Center"
+                                Source="user.png"
+                                VerticalOptions="Center"
+                                WidthRequest="30" />
+                        </Border>
+                        <Grid
+                            Grid.Column="1"
+                            Padding="5"
+                            BackgroundColor="White"
+                            RowDefinitions="Auto, Auto"
+                            RowSpacing="5">
+                            <Grid
+                                Grid.Row="0"
+                                ColumnDefinitions="Auto, Auto,Auto"
+                                ColumnSpacing="5"
+                                VerticalOptions="Center">
+                                <Label
+                                    Grid.Column="0"
+                                    FontAttributes="Bold"
+                                    Text="Abhay Prince" />
+                                <Label
+                                    Grid.Column="1"
+                                    Margin="0,-7,0,0"
+                                    FontAttributes="Bold"
+                                    FontSize="14"
+                                    Text="."
+                                    VerticalOptions="Center" />
+                                <Label
+                                    Grid.Column="2"
+                                    FontSize="12"
+                                    Text="04 Jan 2025"
+                                    VerticalOptions="Center" />
+                            </Grid>
+                            <Label
+                                Grid.Row="1"
+                                Text="Comment text will go here Comment text will go here Comment text will go here Comment text will go here Comment text will go hereComment text will go here Comment text will go here Comment text will go here "
+                                TextColor="{StaticResource Gray900}" />
+                        </Grid>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="40, *" ColumnSpacing="5">
+                        <Border
+                            Grid.Column="0"
+                            BackgroundColor="LightGoldenrodYellow"
+                            HeightRequest="40"
+                            StrokeShape="RoundRectangle 20"
+                            VerticalOptions="Start"
+                            WidthRequest="40">
+                            <Image
+                                Aspect="AspectFit"
+                                HeightRequest="30"
+                                HorizontalOptions="Center"
+                                Source="user.png"
+                                VerticalOptions="Center"
+                                WidthRequest="30" />
+                        </Border>
+                        <Grid
+                            Grid.Column="1"
+                            Padding="5"
+                            BackgroundColor="White"
+                            RowDefinitions="Auto, Auto"
+                            RowSpacing="5">
+                            <Grid
+                                Grid.Row="0"
+                                ColumnDefinitions="Auto, Auto,Auto"
+                                ColumnSpacing="5"
+                                VerticalOptions="Center">
+                                <Label
+                                    Grid.Column="0"
+                                    FontAttributes="Bold"
+                                    Text="Abhay Prince" />
+                                <Label
+                                    Grid.Column="1"
+                                    Margin="0,-7,0,0"
+                                    FontAttributes="Bold"
+                                    FontSize="14"
+                                    Text="."
+                                    VerticalOptions="Center" />
+                                <Label
+                                    Grid.Column="2"
+                                    FontSize="12"
+                                    Text="04 Jan 2025"
+                                    VerticalOptions="Center" />
+                            </Grid>
+                            <Label
+                                Grid.Row="1"
+                                Text="Comment text will go here Comment text will go here Comment text will go here Comment text will go here Comment text will go hereComment text will go here Comment text will go here Comment text will go here "
+                                TextColor="{StaticResource Gray900}" />
+                        </Grid>
+                    </Grid>-->
+                </VerticalStackLayout>
+            </Grid>
+        </ScrollView>
+
+        <Grid
+            Grid.Row="2"
+            Padding="15,10,15,15"
+            BackgroundColor="White"
+            ColumnDefinitions="*, Auto"
+            ColumnSpacing="5">
+            <controls:NoBorderEntry
+                Grid.Column="0"
+                Placeholder="Enter comment..."
+                Text="{Binding Comment}" />
+            <Border
+                Grid.Column="1"
+                BackgroundColor="{StaticResource Primary}"
+                HeightRequest="44"
+                StrokeShape="RoundRectangle 8"
+                WidthRequest="44">
+                <controls:WhiteImage
+                    HeightRequest="24"
+                    Source="send.png"
+                    WidthRequest="24" />
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding AddCommentCommand}" />
+                </Border.GestureRecognizers>
+            </Border>
+        </Grid>
+
+        <ActivityIndicator
+            Grid.RowSpan="3"
+            HorizontalOptions="Center"
+            IsRunning="{Binding IsBusy}"
+            VerticalOptions="Center" />
+    </Grid>
+
+</ContentPage>

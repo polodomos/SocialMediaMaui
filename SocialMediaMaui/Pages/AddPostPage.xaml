@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="SocialMediaMaui.Pages.AddPostPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:SocialMediaMaui.Controls"
+    xmlns:vm="clr-namespace:SocialMediaMaui.ViewModels"
+    Title="Create Post"
+    Padding="15"
+    x:DataType="vm:SavePostViewModel">
+    <Grid>
+        <ScrollView>
+            <Grid RowDefinitions="Auto, *, Auto, Auto" RowSpacing="5">
+                <Grid
+                    Padding="8,0"
+                    ColumnDefinitions="40, Auto, *"
+                    ColumnSpacing="5">
+                    <Border
+                        Grid.Column="0"
+                        BackgroundColor="LightGoldenrodYellow"
+                        HeightRequest="40"
+                        StrokeShape="RoundRectangle 20"
+                        WidthRequest="40">
+                        <Image
+                            Aspect="AspectFit"
+                            HeightRequest="30"
+                            HorizontalOptions="Center"
+                            Source="user.png"
+                            VerticalOptions="Center"
+                            WidthRequest="30" />
+                    </Border>
+                    <Label
+                        Grid.Column="1"
+                        FontAttributes="Bold"
+                        Text="Abhay Prince"
+                        VerticalOptions="Center" />
+                </Grid>
+
+                <controls:NoBorderEditor
+                    Grid.Row="1"
+                    BackgroundColor="LightGoldenrodYellow"
+                    Placeholder="Start typing..."
+                    Text="{Binding Content}" />
+
+                <Grid Grid.Row="2">
+                    <Border
+                        BackgroundColor="LightSalmon"
+                        HeightRequest="250"
+                        StrokeThickness="0">
+                        <Image HeightRequest="250" Source="{Binding PhotoPath}" />
+                    </Border>
+                    <Border
+                        Margin="2"
+                        BackgroundColor="{StaticResource Primary}"
+                        HeightRequest="40"
+                        HorizontalOptions="End"
+                        StrokeShape="RoundRectangle 5"
+                        StrokeThickness="0"
+                        VerticalOptions="Start"
+                        WidthRequest="40">
+                        <controls:WhiteImage
+                            HeightRequest="18"
+                            Source="trash.png"
+                            WidthRequest="18" />
+                        <Border.Shadow>
+                            <Shadow />
+                        </Border.Shadow>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding RemovePhotoCommand}" />
+                        </Border.GestureRecognizers>
+                    </Border>
+                    <Grid.Triggers>
+                        <DataTrigger
+                            Binding="{Binding PhotoPath}"
+                            TargetType="Grid"
+                            Value="">
+                            <Setter Property="IsVisible" Value="False" />
+                        </DataTrigger>
+                    </Grid.Triggers>
+                </Grid>
+
+                <FlexLayout
+                    Grid.Row="3"
+                    Padding="0,0,2,0"
+                    JustifyContent="SpaceBetween">
+                    <Border
+                        Padding="15,5"
+                        Stroke="{StaticResource Primary}"
+                        StrokeShape="RoundRectangle 5">
+                        <HorizontalStackLayout Spacing="5">
+                            <controls:PrimaryColorImage
+                                HeightRequest="25"
+                                Source="photo.png"
+                                VerticalOptions="Center"
+                                WidthRequest="25" />
+                            <Label Text="Change Photo" VerticalOptions="Center">
+                                <Label.Triggers>
+                                    <DataTrigger
+                                        Binding="{Binding PhotoPath}"
+                                        TargetType="Label"
+                                        Value="">
+                                        <Setter Property="Text" Value="Add Photo" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                        </HorizontalStackLayout>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding SelectPhotoCommand}" />
+                        </Border.GestureRecognizers>
+                    </Border>
+                    <Button
+                        Padding="50,0"
+                        Command="{Binding SavePostCommand}"
+                        Style="{StaticResource rounded}"
+                        Text="Post" />
+                </FlexLayout>
+            </Grid>
+        </ScrollView>
+        <ActivityIndicator
+            HorizontalOptions="Center"
+            IsRunning="{Binding IsBusy}"
+            VerticalOptions="Center" />
+    </Grid>
+</ContentPage>

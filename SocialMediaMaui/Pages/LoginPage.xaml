@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="SocialMediaMaui.Pages.LoginPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:SocialMediaMaui.Controls"
+    xmlns:vm="clr-namespace:SocialMediaMaui.ViewModels"
+    Title="Login"
+    Padding="20"
+    x:DataType="vm:LoginViewModel">
+    <Grid>
+        <ScrollView>
+            <Grid
+                RowDefinitions="Auto, Auto, Auto"
+                RowSpacing="20"
+                VerticalOptions="Center">
+                <Image
+                    Grid.Row="0"
+                    HeightRequest="128"
+                    Source="social_media.png" />
+                <Label
+                    Grid.Row="1"
+                    FontAttributes="Bold"
+                    FontSize="25"
+                    HorizontalOptions="Center"
+                    Text="Login" />
+                <VerticalStackLayout Grid.Row="2" Spacing="2">
+                    <Label Style="{StaticResource formLabel}" Text="Username" />
+
+                    <controls:NoBorderEntry
+                        Keyboard="Email"
+                        Placeholder="Enter username"
+                        Text="{Binding Email}" />
+
+                    <controls:Spacer />
+
+                    <Label Style="{StaticResource formLabel}" Text="Password" />
+                    <controls:NoBorderEntry
+                        IsPassword="True"
+                        Placeholder="Enter password"
+                        Text="{Binding Password}" />
+
+                    <controls:Spacer />
+
+                    <!--<Button
+                Clicked="LoginBtn_Clicked"
+                Style="{StaticResource rounded}"
+                Text="Login" />-->
+                    <Button
+                        Command="{Binding LoginCommand}"
+                        Style="{StaticResource rounded}"
+                        Text="Login" />
+
+                    <controls:Spacer />
+
+                    <Grid ColumnDefinitions="*, Auto, *" ColumnSpacing="5">
+                        <BoxView Grid.Column="0" Style="{StaticResource fadedLine}" />
+                        <Label
+                            Grid.Column="1"
+                            HorizontalOptions="Center"
+                            Text="New user?" />
+                        <BoxView Grid.Column="2" Style="{StaticResource fadedLine}" />
+                    </Grid>
+
+                    <controls:Spacer />
+
+                    <Button
+                        Clicked="RegisterBtn_Clicked"
+                        Style="{StaticResource rounded}"
+                        Text="Register" />
+                </VerticalStackLayout>
+            </Grid>
+        </ScrollView>
+        <ActivityIndicator
+            HorizontalOptions="Center"
+            IsRunning="{Binding IsBusy}"
+            VerticalOptions="Center" />
+    </Grid>
+</ContentPage>

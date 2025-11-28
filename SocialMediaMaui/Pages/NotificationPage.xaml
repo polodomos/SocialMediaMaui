@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="SocialMediaMaui.Pages.NotificationPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:dtos="clr-namespace:SocialMediaMaui.Shared.Dtos;assembly=SocialMediaMaui.Shared"
+    xmlns:vm="clr-namespace:SocialMediaMaui.ViewModels"
+    Title="Notification"
+    x:DataType="vm:NotificationViewModel"
+    BackgroundColor="{StaticResource Gray100}">
+    <RefreshView Command="{Binding RefreshNotificationsCommand}" IsRefreshing="{Binding IsRefreshing}">
+        <Grid>
+            <CollectionView
+                ItemsSource="{Binding Notifications}"
+                RemainingItemsThreshold="10"
+                RemainingItemsThresholdReachedCommand="{Binding FetchNotificationsCommand}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="dtos:NotificationDto">
+                        <Border
+                            Margin="0,5"
+                            Padding="10"
+                            BackgroundColor="White"
+                            StrokeThickness="0">
+                            <VerticalStackLayout Spacing="5">
+                                <Label
+                                    FontSize="12"
+                                    Text="{Binding When, StringFormat='{0:hh:mm tt dd MMM yyyy}'}"
+                                    TextColor="DarkGray" />
+                                <Label Text="{Binding Text}" />
+                            </VerticalStackLayout>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={x:RelativeSource AncestorType={x:Type vm:NotificationViewModel}}, Path=OpenPostCommand}" CommandParameter="{Binding PostId}" />
+                            </Border.GestureRecognizers>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            <ActivityIndicator
+                HorizontalOptions="Center"
+                IsRunning="{Binding IsBusy}"
+                VerticalOptions="Center" />
+        </Grid>
+    </RefreshView>
+</ContentPage>

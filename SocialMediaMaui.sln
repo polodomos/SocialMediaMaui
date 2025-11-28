@@ -1,0 +1,35 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35506.116
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialMediaMaui", "SocialMediaMaui\SocialMediaMaui.csproj", "{411880F8-2D1A-4CF3-A2CA-9D92AAB6EDCB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialMediaMaui.Api", "SocialMediaMaui.Api\SocialMediaMaui.Api.csproj", "{E68B8F0C-C41C-494F-94C7-D5C06D4ED42C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialMediaMaui.Shared", "SocialMediaMaui.Shared\SocialMediaMaui.Shared.csproj", "{81DAD657-9B75-4656-8812-625AB68C859C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{411880F8-2D1A-4CF3-A2CA-9D92AAB6EDCB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{411880F8-2D1A-4CF3-A2CA-9D92AAB6EDCB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{411880F8-2D1A-4CF3-A2CA-9D92AAB6EDCB}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{411880F8-2D1A-4CF3-A2CA-9D92AAB6EDCB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{411880F8-2D1A-4CF3-A2CA-9D92AAB6EDCB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E68B8F0C-C41C-494F-94C7-D5C06D4ED42C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E68B8F0C-C41C-494F-94C7-D5C06D4ED42C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E68B8F0C-C41C-494F-94C7-D5C06D4ED42C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E68B8F0C-C41C-494F-94C7-D5C06D4ED42C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{81DAD657-9B75-4656-8812-625AB68C859C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{81DAD657-9B75-4656-8812-625AB68C859C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{81DAD657-9B75-4656-8812-625AB68C859C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{81DAD657-9B75-4656-8812-625AB68C859C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

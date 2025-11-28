@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="SocialMediaMaui.Pages.OnboardingPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="{StaticResource Primary}"
+    Shell.NavBarIsVisible="False">
+    <Grid RowDefinitions="*, Auto, *, Auto">
+        <Grid
+            Grid.Row="1"
+            HorizontalOptions="Center"
+            RowDefinitions="Auto, Auto, Auto"
+            RowSpacing="20">
+            <Image Grid.Row="0" Source="social_media.png" />
+            <Label
+                Grid.Row="1"
+                FontAttributes="Bold"
+                FontSize="25"
+                HorizontalOptions="Center"
+                Text="Hello there!"
+                TextColor="White" />
+            <VerticalStackLayout Grid.Row="2" Spacing="10">
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="25"
+                    HorizontalOptions="Center"
+                    Text="Welcome to this"
+                    TextColor="White" />
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="30"
+                    HorizontalOptions="Center"
+                    Text="Social Media App"
+                    TextColor="White" />
+            </VerticalStackLayout>
+        </Grid>
+
+        <StackLayout Grid.Row="3" Padding="10">
+            <Button
+                BackgroundColor="White"
+                Clicked="Button_Clicked"
+                FontAttributes="Bold"
+                Style="{StaticResource rounded}"
+                Text="Get Started"
+                TextColor="{StaticResource Primary}" />
+        </StackLayout>
+
+    </Grid>
+</ContentPage>

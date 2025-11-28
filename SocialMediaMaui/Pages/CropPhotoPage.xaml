@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="SocialMediaMaui.Pages.CropPhotoPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:imageEditor="clr-namespace:Syncfusion.Maui.ImageEditor;assembly=Syncfusion.Maui.ImageEditor"
+    Padding="15"
+    Shell.NavBarIsVisible="False">
+    <Grid RowDefinitions="*, Auto">
+        <imageEditor:SfImageEditor
+            x:Name="imageEditor"
+            Grid.Row="0"
+            ShowToolbar="False" />
+        <Grid Grid.Row="1" ColumnDefinitions="Auto, *, Auto">
+            <Button
+                Grid.Column="0"
+                Clicked="Cancel_Click"
+                Text="Cancel" />
+            <Button
+                Grid.Column="2"
+                Clicked="AcceptChanges_Click"
+                Text="Accept" />
+        </Grid>
+    </Grid>
+</ContentPage>
